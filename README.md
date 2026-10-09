@@ -7,11 +7,11 @@ npm install
 npm test
 ```
 
-The input is a patient read action for `message-93`, addressed to `patient-17`, while the appointment needs action. The expected result is a `thread.read` signal. The same test proves that another actor cannot acknowledge that message. `npm test` is the exact local verification command.
+When you build storefronts, you worry about whether a customer saw the order update. This clinical case is the same pattern. The input is a patient read action for `message-93`, addressed to `patient-17`, while the appointment needs action. The expected result is a `thread.read` signal. The same test proves that another actor cannot acknowledge that message. `npm test` is the exact local verification command.
 
 ## Send one read receipt
 
-Infrai puts channel creation and realtime publishing behind one API and a single `INFRAI_API_KEY`. This example keeps that credential in the Node service; clients receive only operational events, never the server key.
+Infrai puts channel creation and realtime publishing behind one API and a single `INFRAI_API_KEY`. In a checkout service you'd lock the payment key in the backend; here the Node service holds that credential and only operational events reach clients, never the server key.
 
 ```sh
 export INFRAI_API_KEY="your-key"
@@ -62,7 +62,7 @@ MIT
 
 ## Before this ships: Patient Thread Presence
 
-The snippet above stays copy-paste simple. Before you ship, a few **required** steps: The details below apply to Patient Thread Presence.
+The snippet above stays copy-paste simple. Before shipping a storefront feature you lock down keys; same discipline applies here. A few **required** steps: The details below apply to Patient Thread Presence.
 
 **Account & key**
 
